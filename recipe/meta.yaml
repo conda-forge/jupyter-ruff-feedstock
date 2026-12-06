@@ -1,13 +1,13 @@
 {% set name = "jupyter-ruff" %}
-{% set version = "0.3.1" %}
+{% set version = "0.3.2" %}
 
 package:
   name: {{ name|lower }}
   version: {{ version }}
 
 source:
-  url: https://pypi.org/packages/source/{{ name[0] }}/{{ name }}/jupyter_ruff-{{ version }}.tar.gz
-  sha256: 3a348fe622c701a431c404497c420f8881f7092fbc44b5b5ced31292c49c6cd8
+  url: https://files.pythonhosted.org/packages/source/{{ name[0] }}/{{ name }}/jupyter_ruff-{{ version }}.tar.gz
+  sha256: 6ed05aace4768066c9431474789bb6e7369ff51c28aa2689a753e088728a65c4
 
 build:
   noarch: python
@@ -17,10 +17,11 @@ build:
 requirements:
   host:
     - python {{ python_min }}
-    - hatchling >=1.5.0
+    - hatchling >=1.9.1
     - jupyterlab >=4.0.0,<5
     - hatch-nodejs-version >=0.3.2
     - hatch-jupyter-builder >=0.5
+    - jupyter-builder >=1.0.0,<2
     - pip
   run:
     - python >={{ python_min }}
